@@ -32,7 +32,7 @@ namespace sitecore.admin.CacheTunerV2
         private void LoadCacheDetails(string cacheKey)
         {
             // Get CacheKey and Value
-            var cache = CacheManager.GetAllCaches().SingleOrDefault(c => c.Name == CacheKey);
+            var cache = Sitecore.Caching.CacheManager.GetAllCaches().SingleOrDefault(c => c.Name == CacheKey);
             ICache aiCache = cache as ICache;
             if (aiCache != null)
             {
@@ -94,7 +94,7 @@ namespace sitecore.admin.CacheTunerV2
         {
             try
             {
-                var cache = CacheManager.GetAllCaches().SingleOrDefault(c => c.Name == CacheKey);
+                var cache = Sitecore.Caching.CacheManager.GetAllCaches().SingleOrDefault(c => c.Name == CacheKey);
                 if (cache != null)
                 {
                     cache.Clear();

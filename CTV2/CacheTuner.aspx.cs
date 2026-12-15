@@ -92,6 +92,39 @@ namespace sitecore.admin.CacheTunerV2
             }
         }
 
+        private string GetSizeString(long l)
+        {
+            long KB = 1024;
+            long MB = KB * 1024;
+            long GB = MB * 1024;
+            long TB = GB * 1024;
+            double size = l;
+            if (l >= TB)
+            {
+              size = Math.Round((double)l / TB, 2);
+              return $"{size} TB";
+            }
+            else if (l >= GB)
+            {
+              size = Math.Round((double)l / GB, 2);
+              return $"{size} GB";
+            }
+            else if (l >= MB)
+            {
+              size = Math.Round((double)l / MB, 2);
+              return $"{size} MB";
+            }
+            else if (l >= KB)
+            {
+              size = Math.Round((double)l / KB, 2);
+              return $"{size} KB";
+            }
+            else
+            {
+              return $"{size} Bytes";
+            }
+        }
+
         /// <summary>
         /// This function will be used to download CSV
         /// </summary>
@@ -158,13 +191,13 @@ namespace sitecore.admin.CacheTunerV2
                     if (thresholdValue > 80)
                     {
                         severityLevel = "ALERT";
-                        description = @"Time to tune this cache! Reason : 80% exceeded. New Cache Size should be (following 50 % Increment rule):" + Sitecore.StringUtil.GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
+                        description = @"Time to tune this cache! Reason : 80% exceeded. New Cache Size should be (following 50 % Increment rule):" + GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
                     }
                     // OR If Delta value changes
                     else if (size != @int)
                     {
                         severityLevel = "ALERT";
-                        description = @"Time to tune this cache! Reason : Delta fluctuation. New Cache Size should be (following 50 % Increment rule):" + Sitecore.StringUtil.GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
+                        description = @"Time to tune this cache! Reason : Delta fluctuation. New Cache Size should be (following 50 % Increment rule):" + GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
                     }
                     else if (thresholdValue >= 50)
                     {
@@ -180,11 +213,11 @@ namespace sitecore.admin.CacheTunerV2
                     sb.Append(",");
                     sb.Append(count.ToString());
                     sb.Append(",");
-                    sb.Append(Sitecore.StringUtil.GetSizeString(size));
+                    sb.Append(GetSizeString(size));
                     sb.Append(",");
-                    sb.Append(Sitecore.StringUtil.GetSizeString(delta));
+                    sb.Append(GetSizeString(delta));
                     sb.Append(",");
-                    sb.Append(Sitecore.StringUtil.GetSizeString(maxSize));
+                    sb.Append(GetSizeString(maxSize));
                     sb.Append(",");
                     sb.Append(severityLevel);
                     sb.Append(",");
@@ -201,11 +234,11 @@ namespace sitecore.admin.CacheTunerV2
                 sb.Append(",");
                 sb.Append(CountTotal.ToString());
                 sb.Append(",");
-                sb.Append(Sitecore.StringUtil.GetSizeString(statistics.TotalSize));
+                sb.Append(GetSizeString(statistics.TotalSize));
                 sb.Append(",");
-                sb.Append(Sitecore.StringUtil.GetSizeString(DeltaTotal));
+                sb.Append(GetSizeString(DeltaTotal));
                 sb.Append(",");
-                sb.Append(Sitecore.StringUtil.GetSizeString(MaxSizeTotal));
+                sb.Append(GetSizeString(MaxSizeTotal));
                 sb.Append(",");
                 sb.Append("NA");
                 sb.Append(",");
@@ -286,7 +319,7 @@ namespace sitecore.admin.CacheTunerV2
                 {
                     severityLevel = "ALERT";
                     description = @"Time to tune this cache! Reason : 80% exceeded. New Cache Size should be (following 50 % Increment rule)
-                :" + Sitecore.StringUtil.GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
+                :" + GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
                     backGroundColor = "red";
                 }
                 // OR If Delta value changes
@@ -294,7 +327,7 @@ namespace sitecore.admin.CacheTunerV2
                 {
                     severityLevel = "ALERT";
                     description = @"Time to tune this cache! Reason : Delta fluctuation. New Cache Size should be (following 50 % Increment rule)
-                :" + Sitecore.StringUtil.GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
+                :" + GetSizeString((maxSize + (maxSize * 50) / 100)) + ". % of Usage : " + thresholdValue.ToString();
                     backGroundColor = "red";
                 }
                 else if (thresholdValue >= 50)
@@ -326,9 +359,9 @@ namespace sitecore.admin.CacheTunerV2
                 HtmlTableRow row = Sitecore.Web.HtmlUtil.AddRow(table,
                     new string[] { string.Empty, cacheNameWithLink,
                     count.ToString(),
-                    Sitecore.StringUtil.GetSizeString(size),
-                    Sitecore.StringUtil.GetSizeString(delta),
-                    Sitecore.StringUtil.GetSizeString(maxSize),
+                    GetSizeString(size),
+                    GetSizeString(delta),
+                    GetSizeString(maxSize),
                     severityLevel,
                     description});
 
@@ -365,9 +398,9 @@ namespace sitecore.admin.CacheTunerV2
             HtmlTableRow row = Sitecore.Web.HtmlUtil.AddRow(tblCacheStats,
                     new string[] { string.Empty, "<strong>Total</strong>",
                     "<strong>"+CountTotal.ToString()+"</strong>",
-                    "<strong>"+Sitecore.StringUtil.GetSizeString(statistics.TotalSize)+"</strong>",
-                    "<strong>"+Sitecore.StringUtil.GetSizeString(DeltaTotal)+"</strong>",
-                    "<strong>"+Sitecore.StringUtil.GetSizeString(MaxSizeTotal)+"</strong>",
+                    "<strong>"+GetSizeString(statistics.TotalSize)+"</strong>",
+                    "<strong>"+GetSizeString(DeltaTotal)+"</strong>",
+                    "<strong>"+GetSizeString(MaxSizeTotal)+"</strong>",
                     "<strong>NA</strong>",
                     "<strong>NA</strong>"});
 
